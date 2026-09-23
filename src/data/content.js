@@ -107,7 +107,6 @@ export const contactInfo = {
   address: 'Paramount Plaza, 5th Floor, Kipande Road, Ngara Rd, Nairobi',
   phone: '+254 700 356 420',
   whatsapp: '254700356420',
-  email: 'hello@fitfamgym.example',
   hours: 'Mon–Fri 4:30am–8:30pm · Sat 7am–6pm · Sun 9am–4pm',
   hoursByDay: [
     { day: 'Mon–Fri',  time: '4:30am–8:30pm' },

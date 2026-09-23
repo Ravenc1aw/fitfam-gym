@@ -51,10 +51,6 @@ export default function Contact() {
             <span>{contactInfo.phone}</span>
           </div>
           <div className="info-row">
-            <b>Email</b>
-            <span>{contactInfo.email}</span>
-          </div>
-          <div className="info-row">
             <b>Hours</b>
             <ul className="hours-list">
               {contactInfo.hoursByDay.map((h) => (
