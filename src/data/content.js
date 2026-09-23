@@ -114,6 +114,9 @@ export const contactInfo = {
     { day: 'Saturday',  time: '7am–6pm' },
     { day: 'Sunday',    time: '9am–4pm' },
   ],
+
+  googleMapsEmbed: 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3988.8266723233587!2d36.8185907!3d-1.2774645!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f17adeaca19b1%3A0xeb9658dfc03437f2!2sFit%20Fam%20Gym%20%26%20Fitness%20Center!5e0!3m2!1sen!2ske!4v1790146705439!5m2!1sen!2ske',
+  googleMapsDirections: 'https://www.google.com/maps/dir/?api=1&destination=Fit+Fam+Gym+%26+Fitness+Center+Nairobi',
   socials: [
     { name: 'Instagram', href: 'https://instagram.com/fitfamke' },
     { name: 'Facebook',  href: 'https://facebook.com/fitfamke' },

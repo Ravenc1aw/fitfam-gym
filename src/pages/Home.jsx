@@ -128,6 +128,44 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      {/* LOCATION */}
+      <section className="sec location">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <span className="num">FIND US</span>
+              <h2>Come see the floor.</h2>
+            </div>
+            <p>{contactInfo.address}</p>
+          </div>
+          <div className="map-embed">
+            <iframe
+              src={contactInfo.googleMapsEmbed}
+              width="600"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              title="Fit Fam Gym & Fitness Center location on Google Maps"
+            />
+          </div>
+          <div className="location-actions">
+            <a
+              href={contactInfo.googleMapsDirections}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-solid"
+            >
+              Get directions
+            </a>
+            <Link to="/contact" className="btn btn-line">
+              Contact us
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

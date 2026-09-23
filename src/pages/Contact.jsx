@@ -57,14 +57,38 @@ export default function Contact() {
           <div className="info-row">
             <b>Hours</b>
             <ul className="hours-list">
-                {contactInfo.hoursByDay.map((h) => (
+              {contactInfo.hoursByDay.map((h) => (
                 <li key={h.day}>
-                    <span>{h.day}</span>
-                    <span>{h.time}</span>
+                  <span>{h.day}</span>
+                  <span>{h.time}</span>
                 </li>
-                ))}
+              ))}
             </ul>
-        </div>
+          </div>
+
+          <div className="info-row">
+            <b>Location</b>
+            <div className="map-embed">
+              <iframe
+                src={contactInfo.googleMapsEmbed}
+                width="600"
+                height="450"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                title="Fit Fam Gym & Fitness Center location on Google Maps"
+              />
+            </div>
+            <a
+              href={contactInfo.googleMapsDirections}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-line map-directions"
+            >
+              Get directions
+            </a>
+          </div>
           <div className="social-row">
             {contactInfo.socials.map((s) => (
                 <a
