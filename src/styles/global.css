@@ -358,7 +358,7 @@ section {
 .btn-solid:hover {
   background: #ff2b32;
   border-color: #ff2b32;
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.02);
 }
 .btn-line {
   color: var(--bone);
@@ -950,6 +950,7 @@ section {
   color: var(--red-deep);
   transform: scale(1.02);
 }
+
 
 /* ---------- CONTACT ---------- */
 .contact {

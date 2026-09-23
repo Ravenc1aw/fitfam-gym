@@ -17,10 +17,7 @@ export default function PricingGrid() {
               <li key={f}>{f}</li>
             ))}
           </ul>
-          <Link
-            to="/contact"
-            className={`btn ${plan.featured ? 'btn-solid' : 'btn-line'}`}
-          >
+          <Link to="/contact" className="btn btn-solid">
             Choose {plan.name}
           </Link>
         </div>
