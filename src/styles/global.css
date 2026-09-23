@@ -523,6 +523,7 @@ section {
   flex-direction: column;
   justify-content: space-between;
   border: 1px solid var(--line);
+  border-radius: 16px;
   background-color: var(--black-2);
   background-size: cover;
   background-position: center;
@@ -785,6 +786,7 @@ section {
 }
 .plan {
   border: 1px solid var(--line);
+  border-radius: 14px;
   padding: 40px 32px;
   display: flex;
   flex-direction: column;
@@ -817,14 +819,15 @@ section {
 }
 .plan.feat {
   border-color: var(--red);
-  background: var(--black-2);
+  background: var(--red);
   animation: planPulse 3.5s ease-in-out infinite;
 }
 .plan.feat:hover {
   animation-play-state: paused;
-  background: #1c1517;
+  background: var(--red);
   border-color: #ff2b32;
 }
+
 @keyframes planPulse {
   0%,
   100% {
@@ -844,6 +847,9 @@ section {
   margin-bottom: 14px;
   display: inline-block;
   transition: transform 0.25s ease;
+}
+.plan.feat .plan-tag {
+  color: var(--bone);
 }
 .plan:hover .plan-tag {
   transform: translateX(3px);
@@ -882,6 +888,10 @@ section {
     color 0.2s ease,
     padding-left 0.2s ease;
 }
+.plan.feat li {
+  color: var(--bone);
+  border-top-color: rgba(242, 236, 226, 0.25);
+}
 .plan li:first-child {
   border-top: 0;
 }
@@ -910,11 +920,7 @@ section {
     color 0.2s ease,
     transform 0.2s ease;
 }
-.plan:hover .btn-solid {
-  background: #ff2b32;
-  border-color: #ff2b32;
-  transform: scale(1.02);
-}
+
 .plan:hover .btn-line {
   border-color: var(--red);
   color: var(--red);
@@ -932,6 +938,17 @@ section {
   margin-top: 28px;
   color: #6a6259;
   font-size: 12px;
+}
+.plan.feat .btn-solid {
+  background: var(--bone);
+  border-color: var(--bone);
+  color: var(--red);
+}
+.plan.feat .btn-solid:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--red-deep);
+  transform: scale(1.02);
 }
 
 /* ---------- CONTACT ---------- */
