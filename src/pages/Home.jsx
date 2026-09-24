@@ -90,7 +90,7 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <div className="wrap" style={{ padding: 0 }}>
+        <div className="wrap">
           <ServicesGrid />
         </div>
       </section>

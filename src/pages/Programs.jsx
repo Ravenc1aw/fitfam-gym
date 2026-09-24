@@ -15,7 +15,7 @@ export default function Programs() {
       </section>
 
       <section className="sec">
-        <div className="wrap" style={{ padding: 0 }}>
+        <div className="wrap">
           <ServicesGrid />
         </div>
       </section>

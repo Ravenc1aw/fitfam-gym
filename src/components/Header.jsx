@@ -22,6 +22,21 @@ export default function Header() {
   return (
     <header>
       <nav>
+        {/* Hamburger on the left (mobile only) */}
+        <button
+          type="button"
+          className={`nav-toggle${menuOpen ? ' open' : ''}`}
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="navLinks"
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        {/* Logo */}
         <Link to="/" className="logo-mark" aria-label="FIT FAM Gym home">
           <img
             src="/images/logo.png"
@@ -37,7 +52,19 @@ export default function Header() {
           </div>
         </Link>
 
+        {/* Nav links (drawer on mobile) */}
         <div className={`nav-links${menuOpen ? ' open' : ''}`} id="navLinks">
+          {/* Close button — visible only on mobile, inside the drawer */}
+          <button
+            type="button"
+            className="nav-close"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span></span>
+            <span></span>
+          </button>
+
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -50,22 +77,13 @@ export default function Header() {
           ))}
         </div>
 
-        <Link to="/membership" className="nav-cta">
+        {/* Right side: Join Now on desktop, Contact Us on mobile */}
+        <Link to="/membership" className="nav-cta nav-cta--desktop">
           Join Now
         </Link>
-
-        <button
-          type="button"
-          className={`nav-toggle${menuOpen ? ' open' : ''}`}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-          aria-controls="navLinks"
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <Link to="/contact" className="nav-cta nav-cta--mobile">
+          Contact Us
+        </Link>
       </nav>
     </header>
   );

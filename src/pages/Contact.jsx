@@ -30,78 +30,11 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact sec" id="contact">
-      <div className="wrap contact-grid">
-        <div>
-          <span className="num">GET IN TOUCH</span>
-          <h2
-            style={{
-              fontSize: 'clamp(34px,4.5vw,52px)',
-              marginBottom: '10px',
-            }}
-          >
-            Come train with us.
-          </h2>
-          <div className="info-row">
-            <b>Address</b>
-            <span>{contactInfo.address}</span>
-          </div>
-          <div className="info-row">
-            <b>Phone</b>
-            <span>{contactInfo.phone}</span>
-          </div>
-          <div className="info-row">
-            <b>Hours</b>
-            <ul className="hours-list">
-              {contactInfo.hoursByDay.map((h) => (
-                <li key={h.day}>
-                  <span>{h.day}</span>
-                  <span>{h.time}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <section className="contact sec">
+      <div className="wrap contact-stack">
 
-          <div className="info-row">
-            <b>Location</b>
-            <div className="map-embed">
-              <iframe
-                src={contactInfo.googleMapsEmbed}
-                width="600"
-                height="450"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                title="Fit Fam Gym & Fitness Center location on Google Maps"
-              />
-            </div>
-            <a
-              href={contactInfo.googleMapsDirections}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-line map-directions"
-            >
-              Get directions
-            </a>
-          </div>
-          <div className="social-row">
-            {contactInfo.socials.map((s) => (
-                <a
-                key={s.name}
-                href={s.href}
-                aria-label={s.name}
-                target="_blank"
-                rel="noreferrer"
-                >
-                {s.name === 'Instagram' && <InstagramIcon />}
-                {s.name === 'Facebook' && <FacebookIcon />}
-                </a>
-            ))}
-          </div>
-        </div>
-
-        <form onSubmit={handleSubmit}>
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="contact-form">
           <div className="field">
             <label htmlFor="name">Full name</label>
             <input
@@ -110,6 +43,7 @@ export default function Contact() {
               placeholder="Jane Doe"
               value={form.name}
               onChange={handleChange}
+              className="field-input-plain"
               required
             />
           </div>
@@ -136,6 +70,72 @@ export default function Contact() {
             Send on WhatsApp
           </button>
         </form>
+
+        {/* SOCIAL ICONS */}
+        <div className="social-row">
+          {contactInfo.socials.map((s) => (
+            <a
+              key={s.name}
+              href={s.href}
+              aria-label={s.name}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {s.name === 'Instagram' && <InstagramIcon />}
+              {s.name === 'Facebook' && <FacebookIcon />}
+            </a>
+          ))}
+        </div>
+
+        {/* BUSINESS DETAILS */}
+        <div className="contact-details">
+          <span className="num">GET IN TOUCH</span>
+          <h2 className="contact-details-title">Come train with us.</h2>
+
+          <div className="info-row">
+            <b>Address</b>
+            <span>{contactInfo.address}</span>
+          </div>
+          <div className="info-row">
+            <b>Phone</b>
+            <span>{contactInfo.phone}</span>
+          </div>
+          <div className="info-row">
+            <b>Hours</b>
+            <ul className="hours-list">
+              {contactInfo.hoursByDay.map((h) => (
+                <li key={h.day}>
+                  <span>{h.day}</span>
+                  <span>{h.time}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* LOCATION / MAP */}
+        <div className="contact-map">
+          <b>Location</b>
+          <div className="map-embed">
+            <iframe
+              src={contactInfo.googleMapsEmbed}
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              title="Fit Fam Gym & Fitness Center location on Google Maps"
+            />
+          </div>
+          <a
+            href={contactInfo.googleMapsDirections}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-line map-directions"
+          >
+            Get directions
+          </a>
+        </div>
+
       </div>
     </section>
   );
