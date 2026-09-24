@@ -267,7 +267,7 @@ nav {
   background: var(--red);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 640px) {
   nav {
     padding: 12px 16px;
     gap: 10px;
